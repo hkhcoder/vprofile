@@ -2,7 +2,7 @@
 # app01 - Tomcat 11 + Java 21 on CentOS Stream 9, builds and deploys vprofile
 TOMURL="https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.30/bin/apache-tomcat-11.0.30.tar.gz"
 MAVENURL="https://archive.apache.org/dist/maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.zip"
-REPO_URL='https://github.com/hkhcoder/vprofile-project.git'
+REPO_URL='https://github.com/hkhcoder/vprofile.git'
 REPO_BRANCH='v3-local'
 
 dnf -y install java-21-openjdk java-21-openjdk-devel
@@ -60,9 +60,9 @@ cp -r apache-maven-3.9.16 /usr/local/maven3.9
 export MAVEN_OPTS="-Xmx512m"
 export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
 
-rm -rf vprofile-project
+rm -rf vprofile
 git clone -b $REPO_BRANCH $REPO_URL
-cd vprofile-project
+cd vprofile
 /usr/local/maven3.9/bin/mvn install
 
 # Deploy the artifact as the ROOT application
