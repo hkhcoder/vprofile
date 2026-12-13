@@ -1,5 +1,5 @@
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ page import="org.springframework.security.core.context.SecurityContextHolder" %>
 <%@ page import="org.springframework.security.core.Authentication" %>
 
@@ -161,7 +161,7 @@
                         </div>
                     </span>
 
-                      <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+                      <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
                       <%
                           Authentication auth = SecurityContextHolder.getContext().getAuthentication();
@@ -179,7 +179,6 @@
                       <c>
                           <a href="${contextPath}/users" class="btn btn-success">All Users</a>
                           <a href="${contextPath}/user/rabbit" class="btn btn-success">RabbitMq</a>
-                          <a href="#" class="btn btn-success">Elasticsearch</a>
                       </c>
 
                       <br><br><hr>

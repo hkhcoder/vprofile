@@ -49,7 +49,7 @@ public class Role {
     /**
      * {@inheritDoc}} 
      !*/
-    public final void setUsers(Set<User> users) {
+    public void setUsers(Set<User> users) {
         this.users = users;
     }
 }

@@ -1,23 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE configuration>
 <configuration>
 
 	<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
 		<encoder>
-			<pattern>%date{HH:mm:ss.SSS} [%thread] %-5level %logger{15}#%line %msg%n</pattern>
+			<pattern>%date{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
 		</encoder>
 	</appender>
 
-	<!-- Turn off all logging for specific packages -->
-	<logger name="com.visualpathit.account" level="OFF" />
-	<logger name="org.springframework" level="OFF" />
-	<logger name="org.hibernate" level="OFF" />
-	<logger name="org.hibernate.SQL" level="OFF" />
-	<logger name="org.hibernate.type" level="OFF" />
+	<!-- Application logs: visible in catalina.out / container logs -->
+	<logger name="com.visualpathit.account" level="INFO" />
 
-	<!-- Root logging configuration -->
-	<root>
-		<level value="OFF" />
+	<!-- Keep framework noise down; raise to INFO/DEBUG when troubleshooting -->
+	<logger name="org.springframework" level="WARN" />
+	<logger name="org.hibernate" level="WARN" />
+	<logger name="net.spy.memcached" level="WARN" />
+
+	<root level="WARN">
 		<appender-ref ref="STDOUT" />
 	</root>
 
