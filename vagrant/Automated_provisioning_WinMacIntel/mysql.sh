@@ -40,6 +40,7 @@ sudo mysql -u root -p"$DATABASE_PASS" -e "FLUSH PRIVILEGES"
 sudo systemctl restart mysqld
 
 # starting the firewall and allowing MySQL access on port 3306
+sudo dnf install firewalld -y
 sudo systemctl start firewalld
 sudo systemctl enable firewalld
 sudo firewall-cmd --get-active-zones

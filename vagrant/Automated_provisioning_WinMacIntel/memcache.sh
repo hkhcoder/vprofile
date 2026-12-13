@@ -11,6 +11,7 @@ sudo systemctl enable memcached
 sudo systemctl restart memcached
 sudo systemctl status memcached --no-pager
 
+sudo dnf install firewalld -y
 sudo systemctl start firewalld
 sudo systemctl enable firewalld
 sudo firewall-cmd --add-port=11211/tcp --permanent
