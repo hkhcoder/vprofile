@@ -1,165 +1,54 @@
-<%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
-
-<c:set var="contextPath" value="${pageContext.request.contextPath}"/>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <title>Login</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!--===============================================================================================-->
-    <link rel="icon" type="image/png" href="${contextPath}/resources/images/icons/favicon.ico"/>
-    <!--===============================================================================================-->
-    <link rel="stylesheet" type="text/css" href="${contextPath}/resources/vendor/bootstrap/css/bootstrap.min.css">
-    <!--===============================================================================================-->
-    <link rel="stylesheet" type="text/css" href="${contextPath}/resources/fonts/font-awesome-4.7.0/css/font-awesome.min.css">
-    <!--===============================================================================================-->
-    <link rel="stylesheet" type="text/css" href="${contextPath}/resources/fonts/iconic/css/material-design-iconic-font.min.css">
-    <!--===============================================================================================-->
-    <link rel="stylesheet" type="text/css" href="${contextPath}/resources/vendor/animate/animate.css">
-    <!--===============================================================================================-->
-    <link rel="stylesheet" type="text/css" href="${contextPath}/resources/vendor/css-hamburgers/hamburgers.min.css">
-    <!--===============================================================================================-->
-    <link rel="stylesheet" type="text/css" href="${contextPath}/resources/vendor/animsition/css/animsition.min.css">
-    <!--===============================================================================================-->
-    <link rel="stylesheet" type="text/css" href="${contextPath}/resources/vendor/select2/select2.min.css">
-    <!--===============================================================================================-->
-    <link rel="stylesheet" type="text/css" href="${contextPath}/resources/vendor/daterangepicker/daterangepicker.css">
-    <!--===============================================================================================-->
-    <link rel="stylesheet" type="text/css" href="${contextPath}/resources/css/util.css">
-    <link rel="stylesheet" type="text/css" href="${contextPath}/resources/css/main.css">
-    <style>
-        /* Navbar Styling */
-        .navbar-custom {
-            background: rgba(0, 0, 0, 0); /* Transparent background */
-            border: none; /* Remove border */
-        }
-        .navbar-custom .navbar-brand, .navbar-custom .navbar-nav > li > a {
-            color: #fff; /* White text color for contrast */
-        }
-        .navbar-custom .navbar-nav > li > a:hover {
-            color: #007bff; /* Change link color on hover */
-        }
-        /* Ensure navbar is positioned correctly */
-        .navbar-wrapper {
-            position: absolute;
-            width: 100%;
-            top: 0;
-            left: 0;
-            z-index: 1000;
-        }
-        /* Page background styling */
-        body {
-            background-image: url('${contextPath}/resources/Images/bg-01.jpg');
-            background-size: cover;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-        }
-    </style>
-</head>
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ include file="/WEB-INF/views/includes/taglibs.jspf" %>
+<c:set var="pageTitle" value="Log in"/>
+<%@ include file="/WEB-INF/views/includes/head.jspf" %>
 <body>
-<div class="navbar-wrapper">
-    <div class="container-fluid">
-        <nav class="navbar navbar-custom navbar-static-top" role="navigation">
-            <div class="container-fluid">
-                <div class="navbar-header">
-                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbarCollapse">
-                        <span class="sr-only">Toggle navigation</span>
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
-                    </button>
-                    <a class="navbar-brand" href="${contextPath}/index">HKH Infotech</a>
-                </div>
-                <div class="collapse navbar-collapse" id="navbarCollapse">
-                    <ul class="nav navbar-nav navbar-right">
-                        <!-- Add any additional menu items here -->
-                    </ul>
-                </div>
+<div class="vp-auth">
+    <section class="vp-auth-hero">
+        <div class="vp-blob" style="width:420px;height:420px;right:-120px;top:-140px"></div>
+        <div class="vp-blob" style="width:260px;height:260px;left:-80px;bottom:-60px"></div>
+        <div class="position-relative">
+            <div class="d-flex align-items-center gap-2 mb-5">
+                <img src="${contextPath}/resources/img/logo.svg" width="44" height="44" alt="" style="filter:drop-shadow(0 4px 10px rgba(0,0,0,.2))">
+                <span class="fs-3 fw-bold">vProfile</span>
             </div>
-        </nav>
-    </div>
-</div>
-
-<div class="limiter">
-    <div class="container-login100">
-        <div class="wrap-login100 p-l-55 p-r-55 p-t-65 p-b-54">
-            <form class="login100-form validate-form" method="POST" action="${contextPath}/login">
-                <span class="login100-form-title p-b-49">
-                    Login
-                </span>
-
-                <!-- Display error message if any -->
-                <c:if test="${not empty error}">
-                    <div class="alert alert-danger">
-                        <c:out value="${error}"/>
-                    </div>
-                </c:if>
-
-                <div class="wrap-input100 validate-input m-b-23" data-validate="Username is required">
-                    <span class="label-input100">Username</span>
-                    <input class="input100" type="text" name="username" placeholder="Type your username" required autofocus>
-                    <span class="focus-input100" data-symbol="&#xf206;"></span>
-                </div>
-
-                <div class="wrap-input100 validate-input" data-validate="Password is required">
-                    <span class="label-input100">Password</span>
-                    <input class="input100" type="password" name="password" placeholder="Type your password" required>
-                    <span class="focus-input100" data-symbol="&#xf190;"></span>
-                </div>
-
-                <div class="text-right p-t-8 p-b-31">
-                    <a href="#">
-                        Forgot password?
-                    </a>
-                </div>
-
-                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
-
-                <div class="container-login100-form-btn">
-                    <div class="wrap-login100-form-btn">
-                        <div class="login100-form-bgbtn"></div>
-                        <button class="login100-form-btn">
-                            Login
-                        </button>
-                    </div>
-                </div>
-
-                <div class="flex-col-c p-t-155">
-                    <span class="txt1 p-b-17">
-                        Don't have an account?
-                    </span>
-
-                    <a href="${contextPath}/registration" class="txt2">
-                        Sign Up
-                    </a>
-                </div>
-            </form>
+            <h1 class="mb-3">Where DevOps people<br>share what they build.</h1>
+            <p class="mb-5">Post your wins, follow engineers you admire, and see what the community is shipping today.</p>
+            <div class="vp-float"><i class="bi bi-heart-fill text-danger fs-4"></i><div><strong>Priya</strong> liked your post<br><span class="vp-muted">"Pipeline down to 4 minutes 🚀"</span></div></div>
+            <div class="vp-float ms-5"><i class="bi bi-person-plus-fill text-primary fs-4"></i><div><strong>Marcus</strong> started following you</div></div>
+            <div class="vp-float ms-3"><i class="bi bi-chat-dots-fill text-info fs-4"></i><div><strong>Aisha</strong>: "Which Helm chart did you use?"</div></div>
         </div>
-    </div>
+    </section>
+
+    <section class="vp-auth-form">
+        <div class="inner">
+            <div class="d-lg-none text-center mb-4"><img src="${contextPath}/resources/img/logo.svg" width="56" height="56" alt=""></div>
+            <h2 class="fw-bold mb-1">Welcome back</h2>
+            <p class="vp-muted mb-4">Log in to see what your network is up to.</p>
+
+            <c:if test="${not empty error}">
+                <div class="alert alert-danger border-0" role="alert"><i class="bi bi-exclamation-circle me-1"></i><c:out value="${error}"/></div>
+            </c:if>
+            <c:if test="${not empty message}">
+                <div class="alert alert-success border-0" role="status"><i class="bi bi-check-circle me-1"></i><c:out value="${message}"/></div>
+            </c:if>
+
+            <form method="post" action="${contextPath}/login">
+                <vp:csrf/>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="username">Username</label>
+                    <input class="form-control" id="username" name="username" type="text" autocomplete="username" required autofocus>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold" for="password">Password</label>
+                    <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <button class="btn btn-gradient w-100 py-2 fs-5" type="submit">Log in</button>
+            </form>
+
+            <p class="text-center mt-4 mb-0">New here? <a class="fw-semibold" href="${contextPath}/registration">Create an account</a></p>
+        </div>
+    </section>
 </div>
-
-<div id="dropDownSelect1"></div>
-
-<!--===============================================================================================-->
-<script src="${contextPath}/resources/vendor/jquery/jquery-3.2.1.min.js"></script>
-<!--===============================================================================================-->
-<script src="${contextPath}/resources/vendor/animsition/js/animsition.min.js"></script>
-<!--===============================================================================================-->
-<script src="${contextPath}/resources/vendor/bootstrap/js/popper.js"></script>
-<script src="${contextPath}/resources/vendor/bootstrap/js/bootstrap.min.js"></script>
-<!--===============================================================================================-->
-<script src="${contextPath}/resources/vendor/select2/select2.min.js"></script>
-<!--===============================================================================================-->
-<script src="${contextPath}/resources/vendor/daterangepicker/moment.min.js"></script>
-<script src="${contextPath}/resources/vendor/daterangepicker/daterangepicker.js"></script>
-<!--===============================================================================================-->
-<script src="${contextPath}/resources/vendor/countdowntime/countdowntime.js"></script>
-<!--===============================================================================================-->
-<script src="${contextPath}/resources/js/main.js"></script>
-
 </body>
 </html>

@@ -4,13 +4,17 @@ import java.util.List;
 
 import com.visualpathit.account.model.User;
 
-/** {@author imrant}!*/
 public interface UserService {
-	/** {@inheritDoc}} !*/
-    void save(User user);
-    /** {@inheritDoc}} !*/
+
+    /** Saves a new user: hashes the password and gives the user ROLE_USER. */
+    void register(User user);
+
+    /** Saves changes to an existing user. The password hash is left alone. */
+    void update(User user);
+
     User findByUsername(String username);
+
     User findById(long id);
-    /*public void updateUser(User user);*/
-    public List <User> getList();
+
+    List<User> getList();
 }

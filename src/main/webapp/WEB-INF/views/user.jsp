@@ -1,167 +1,47 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-<%@ taglib  uri="jakarta.tags.core" prefix="c" %>
-<c:set var="contextPath" value="${pageContext.request.contextPath}"/>
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<title>UserData</title>
-    <!-- Stylesheets -->
-    <link href="${contextPath}/resources/css/bootstrap.min.css" rel="stylesheet">
-    <link href="${contextPath}/resources/css/profile.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="https://bootswatch.com/cosmo/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-    <style>
-       body {
-           padding-top: 70px; /* Adjusted for fixed navbar */
-           background-image: url("${contextPath}/resources/Images/background1.jpg");
-           background-color: #cccccc;
-           background-size: cover; /* Make sure the image covers the entire area */
-           background-position: center; /* Center the image */
-           background-repeat: no-repeat; /* Prevent the image from repeating */
-           font-family: 'Poppins', sans-serif; /* Apply Poppins font */
-       }
-
-
-        .navbar-wrapper {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 20;
-            background-color: #e3f2fd; /* Navbar background color */
-            border-bottom: 2px solid #003366;
-        }
-
-        .navbar-brand {
-            color: black; /* Navbar brand text color */
-            font-family: 'Poppins', sans-serif;
-            font-size: 22px;
-            font-weight: bold;
-        }
-
-        .container {
-            border-style: solid;
-            background-color: #ffffff;
-            width: 80%;
-            margin: 0 auto; /* Center align container */
-            padding: 20px; /* Add padding for better spacing */
-            border-radius: 8px; /* Rounded corners */
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Shadow for depth */
-        }
-
-        .table {
-            background-color: #fff; /* Table background */
-            margin: 20px 0; /* Spacing around the table */
-        }
-
-        .table th, .table td {
-            text-align: center; /* Center align table content */
-        }
-
-        .btn-danger {
-            background-color: #e53935; /* Red color for the back button */
-            border-color: #e53935;
-        }
-
-        .btn-danger:hover {
-            background-color: #d32f2f; /* Darker red on hover */
-            border-color: #d32f2f;
-        }
-    </style>
-</head>
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ include file="/WEB-INF/views/includes/taglibs.jspf" %>
+<c:set var="pageTitle" value="User ${user.id}"/>
+<c:set var="activeNav" value="stack"/>
+<%@ include file="/WEB-INF/views/includes/head.jspf" %>
 <body>
-    <div class="mainbody container-fluid">
-        <div class="row">
-            <div class="navbar-wrapper">
-                <div class="container-fluid">
-                    <div class="navbar navbar-custom navbar-static-top" role="navigation">
-                        <div class="container-fluid">
-                            <div class="navbar-header">
-                                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                                    <span class="sr-only">Toggle navigation</span>
-                                    <span class="icon-bar"></span>
-                                    <span class="icon-bar"></span>
-                                    <span class="icon-bar"></span>
-                                </button>
-                                <a class="navbar-brand" href="${contextPath}/index">HKH Infotech</a>
+<%@ include file="/WEB-INF/views/includes/nav.jspf" %>
+<main class="container py-4" style="max-width:820px">
+    <a class="btn btn-light btn-sm mb-3" href="${contextPath}/users"><i class="bi bi-arrow-left"></i> Back</a>
 
-                            </div>
-                            <div class="navbar-collapse collapse">
-
-                                <div class="navbar-collapse navbar-right collapse">
-                                    <ul class="nav navbar-nav">
-                                        <li><a href="${contextPath}">Login</a></li>
-                                        <li><a href="${contextPath}/registration">Sign up</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <div class="alert ${fromCache ? 'alert-success' : (Result == 'Memcached Connection Failure !!' ? 'alert-danger' : 'alert-info')} border-0 shadow-sm d-flex align-items-center gap-3">
+        <i class="bi ${fromCache ? 'bi-lightning-charge-fill' : 'bi-database-fill'} fs-2"></i>
+        <div>
+            <div class="fs-5 fw-bold"><c:out value="${Result}"/></div>
+            <div class="vp-small">
+                <c:choose>
+                    <c:when test="${fromCache}">Read from Memcached in about a millisecond. MySQL was not asked.</c:when>
+                    <c:when test="${Result == 'Memcached Connection Failure !!'}">Memcached could not be reached, so this came from MySQL only.</c:when>
+                    <c:otherwise>Read from MySQL and saved in Memcached for 15 minutes. Reload the page to see the cache answer.</c:otherwise>
+                </c:choose>
             </div>
         </div>
     </div>
 
-    <!-- Header -->
-    <div class="container">
-        <div class="table-responsive">
-            <h2 align="center" style="color: red">${{Result}} <a href="${contextPath}/users" class="btn btn-danger"> Back</a> </h2>
-            <h2 align="center">User Primary Details</h2>
-            <table class="table table-bordered">
-                <tr>
-                    <th>Id</th>
-                    <th>Name</th>
-                    <th>Father's Name</th>
-                    <th>Mother's Name</th>
-                    <th>Email</th>
-                    <th>Phone Number</th>
-                </tr>
-                <tr>
-                    <td><c:out value="${user.id}"/></td>
-                    <td><c:out value="${user.username}"/></td>
-                    <td><c:out value="${user.fatherName}"/></td>
-                    <td><c:out value="${user.motherName}"/></td>
-                    <td><c:out value="${user.userEmail}"/></td>
-                    <td><c:out value="${user.phoneNumber}"/></td>
-                </tr>
-            </table>
-            <h2 align="center">User Extra Details</h2>
-            <table class="table table-bordered">
-                <tr>
-                    <th>Date Of Birth</th>
-                    <th>Gender</th>
-                    <th>Marital Status</th>
-                    <th>Permanent Address</th>
-                    <th>Temporary Address</th>
-                    <th>Primary Occupation</th>
-                    <th>Secondary Occupation</th>
-                    <th>Skills</th>
-                    <th>Secondary PhoneNumber</th>
-                    <th>Nationality</th>
-                    <th>Language</th>
-                    <th>Working Experience</th>
-                </tr>
-                <tr>
-                    <td><c:out value="${user.dateOfBirth}"/></td>
-                    <td><c:out value="${user.gender}"/></td>
-                    <td><c:out value="${user.maritalStatus}"/></td>
-                    <td><c:out value="${user.permanentAddress}"/></td>
-                    <td><c:out value="${user.tempAddress}"/></td>
-                    <td><c:out value="${user.primaryOccupation}"/></td>
-                    <td><c:out value="${user.secondaryOccupation}"/></td>
-                    <td><c:out value="${user.skills}"/></td>
-                    <td><c:out value="${user.secondaryPhoneNumber}"/></td>
-                    <td><c:out value="${user.nationality}"/></td>
-                    <td><c:out value="${user.language}"/></td>
-                    <td><c:out value="${user.workingExperience}"/></td>
-                </tr>
-            </table>
+    <div class="vp-card p-4">
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <vp:avatar user="${user.summary}" size="72"/>
+            <div>
+                <h1 class="h4 fw-bold mb-0"><c:out value="${user.name}"/></h1>
+                <div class="vp-muted">@<c:out value="${user.username}"/></div>
+            </div>
         </div>
+        <dl class="vp-kv mb-0">
+            <dt>Id</dt><dd>${user.id}</dd>
+            <dt>Username</dt><dd><c:out value="${user.username}"/></dd>
+            <dt>Email</dt><dd><c:out value="${user.email}"/></dd>
+            <dt>Job title</dt><dd><c:out value="${user.jobTitle}"/></dd>
+            <dt>Location</dt><dd><c:out value="${user.location}"/></dd>
+            <dt>Skills</dt><dd><c:out value="${user.skills}"/></dd>
+            <dt>Posts</dt><dd>${user.postCount}</dd>
+            <dt>Followers</dt><dd>${user.followerCount}</dd>
+            <dt>Following</dt><dd>${user.followingCount}</dd>
+            <dt>Cache key</dt><dd><code>vprofile:user:${user.id}</code></dd>
+        </dl>
     </div>
-</body>
-</html>
+</main>
+<%@ include file="/WEB-INF/views/includes/footer.jspf" %>

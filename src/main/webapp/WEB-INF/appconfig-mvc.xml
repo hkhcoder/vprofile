@@ -6,7 +6,8 @@
 
 	<mvc:annotation-driven />
 
-	<mvc:resources mapping="/resources/**" location="/resources/" />
+	<!-- Static files (CSS, JS, fonts, logo); browsers may cache them for a day -->
+	<mvc:resources mapping="/resources/**" location="/resources/" cache-period="86400" />
 
 	<bean id="messageSource"
 		class="org.springframework.context.support.ReloadableResourceBundleMessageSource">

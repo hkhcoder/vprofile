@@ -71,4 +71,17 @@ class UserValidatorTest {
         assertNotNull(errors.getFieldError("passwordConfirm"));
         assertEquals("Diff.userForm.passwordConfirm", errors.getFieldError("passwordConfirm").getCode());
     }
+
+    @Test
+    void usernameWithSpacesIsRejected() {
+        Errors errors = validate(user("devops student", "Passw0rd!", "Passw0rd!"));
+        assertEquals("Pattern.userForm.username", errors.getFieldError("username").getCode());
+    }
+
+    @Test
+    void badEmailIsRejected() {
+        User u = user("devops_student", "Passw0rd!", "Passw0rd!");
+        u.setUserEmail("nope");
+        assertEquals("Email.userForm.userEmail", validate(u).getFieldError("userEmail").getCode());
+    }
 }

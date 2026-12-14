@@ -1,127 +1,32 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-<%@ taglib uri="jakarta.tags.core" prefix="c" %>
-<c:set var="contextPath" value="${pageContext.request.contextPath}"/>
-<!DOCTYPE html>
-<html>
-<head>
-    <title>All Users</title>
-    <!-- Stylesheets -->
-    <link href="${contextPath}/resources/css/bootstrap.min.css" rel="stylesheet">
-    <link href="${contextPath}/resources/css/profile.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="https://bootswatch.com/cosmo/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-    <style>
-        body {
-                   padding-top: 70px; /* Adjusted for fixed navbar */
-                   background-image: url("${contextPath}/resources/Images/background1.jpg");
-                   background-color: #cccccc;
-                   background-size: cover; /* Make sure the image covers the entire area */
-                   background-position: center; /* Center the image */
-                   background-repeat: no-repeat; /* Prevent the image from repeating */
-                   font-family: 'Poppins', sans-serif; /* Apply Poppins font */
-               }
-
-        .navbar-wrapper {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 20;
-            background-color: #e3f2fd; /* Navbar background color */
-            border-bottom: 2px solid #003366;
-        }
-
-        .navbar-brand {
-            color: black; /* Navbar brand text color */
-            font-family: 'Poppins', sans-serif;
-            font-size: 22px;
-            font-weight: bold;
-        }
-
-        .container {
-            border: 1px solid #ddd;
-            background-color: #ffffff;
-            width: 80%;
-            margin: 0 auto; /* Center align container */
-            padding: 20px; /* Add padding for better spacing */
-            border-radius: 8px; /* Rounded corners */
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Shadow for depth */
-        }
-
-        .table {
-            background-color: #fff; /* Table background */
-            margin: 20px 0; /* Spacing around the table */
-        }
-
-        .table th, .table td {
-            text-align: center; /* Center align table content */
-        }
-
-        .btn-info {
-            background-color: #17a2b8; /* Info button color */
-            border-color: #17a2b8;
-        }
-
-        .btn-info:hover {
-            background-color: #138496; /* Darker color on hover */
-            border-color: #117a8b;
-        }
-    </style>
-</head>
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ include file="/WEB-INF/views/includes/taglibs.jspf" %>
+<c:set var="pageTitle" value="All users"/>
+<c:set var="activeNav" value="stack"/>
+<%@ include file="/WEB-INF/views/includes/head.jspf" %>
 <body>
-    <div class="mainbody container-fluid">
-        <div class="row">
-            <div class="navbar-wrapper">
-                <div class="container-fluid">
-                    <div class="navbar navbar-custom navbar-static-top" role="navigation">
-                        <div class="container-fluid">
-                            <div class="navbar-header">
-                                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                                    <span class="sr-only">Toggle navigation</span>
-                                    <span class="icon-bar"></span>
-                                    <span class="icon-bar"></span>
-                                    <span class="icon-bar"></span>
-                                </button>
-                                <a class="navbar-brand" href="${contextPath}/index">HKH Infotech</a>
-                            </div>
-                            <div class="navbar-collapse collapse">
-
-                                <div class="navbar-collapse navbar-right collapse">
-                                    <ul class="nav navbar-nav">
-                                        <li><a href="${contextPath}">Login</a></li>
-                                        <li><a href="${contextPath}/registration">Sign up</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<%@ include file="/WEB-INF/views/includes/nav.jspf" %>
+<main class="container py-4" style="max-width:980px">
+    <div class="vp-demo-head mb-3">
+        <h1 class="h4 fw-bold mb-1"><i class="bi bi-lightning-charge me-1"></i>All users: Memcached demo</h1>
+        <p class="mb-0 opacity-75">Click a user ID. The first visit reads the user from <strong>MySQL</strong> (db01) and stores it in
+            <strong>Memcached</strong> (mc01) for 15 minutes. Click it again and it comes straight from the cache.</p>
     </div>
-    <!-- Header -->
-    <div class="container">
+    <div class="vp-card p-2">
         <div class="table-responsive">
-            <h2 align="center">Users List</h2>
-            <table class="table table-bordered">
-                <tr>
-                    <th>User Name</th>
-                    <th>User Id</th>
-                </tr>
-                <c:forEach items="${users}" var="user">
-                <tr>
-                    <td><c:out value="${user.username}"/></td>
-                    <td>
-                        <a href="users/${user.id}" class="btn btn-info" role="button"><c:out value="${user.id}"/></a>
-                    </td>
-                </tr>
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th class="ps-3">ID</th><th>User</th><th>Username</th><th class="d-none d-md-table-cell">Email</th></tr></thead>
+                <tbody>
+                <c:forEach items="${users}" var="u" varStatus="st">
+                    <tr>
+                        <td class="ps-3"><a class="btn btn-sm btn-primary" href="${contextPath}/users/${u.id}">${u.id}</a></td>
+                        <td><div class="d-flex align-items-center gap-2"><vp:avatar user="${u}" size="34"/><a class="vp-name" href="${contextPath}/u/${u.id}"><c:out value="${u.name}"/></a></div></td>
+                        <td class="vp-muted"><c:out value="${u.username}"/></td>
+                        <td class="vp-muted d-none d-md-table-cell"><c:out value="${emails[st.index]}"/></td>
+                    </tr>
                 </c:forEach>
+                </tbody>
             </table>
         </div>
     </div>
-</body>
-</html>
+</main>
+<%@ include file="/WEB-INF/views/includes/footer.jspf" %>

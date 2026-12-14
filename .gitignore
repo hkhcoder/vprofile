@@ -3,3 +3,5 @@ target/
 .idea/
 *.iml
 .vagrant/
+tools/seed/.cache/
+__pycache__/

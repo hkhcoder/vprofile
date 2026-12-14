@@ -14,7 +14,9 @@
 
 	<rabbit:connection-factory id="connectionFactory" host="${rabbitmq.address}"
 		port="${rabbitmq.port}" username="${rabbitmq.username}"
-		password="${rabbitmq.password}" />
+		password="${rabbitmq.password}"
+		connection-timeout="3000" />
+	<!-- 3 s to connect: if RabbitMQ is down, pages stay fast and notifications go straight to MySQL -->
 
 	<rabbit:admin connection-factory="connectionFactory" />
 
@@ -26,5 +28,7 @@
 		<property name="connectionFactory" ref="connectionFactory" />
 		<property name="concurrentConsumers" value="3" />
 		<property name="maxConcurrentConsumers" value="10" />
+		<!-- A message that fails is dropped instead of being redelivered forever -->
+		<property name="defaultRequeueRejected" value="false" />
 	</bean>
 </beans>

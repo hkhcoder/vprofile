@@ -1,51 +1,66 @@
 package com.visualpathit.account.controller;
 
+import java.util.Properties;
+
+import org.springframework.amqp.core.AmqpAdmin;
+import org.springframework.amqp.rabbit.connection.Connection;
+import org.springframework.amqp.rabbit.connection.ConnectionFactory;
+import org.springframework.amqp.rabbit.core.RabbitAdmin;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.servlet.ModelAndView;
 
-import com.rabbitmq.client.Connection;
-import com.rabbitmq.client.ConnectionFactory;
-import com.visualpathit.account.utils.RabbitMqUtil;
+import com.visualpathit.account.beans.Components;
+import com.visualpathit.account.messaging.EventPublisher;
+import com.visualpathit.account.messaging.NotificationListener;
 
-import java.io.IOException;
-import java.util.concurrent.TimeoutException;
-
+/** Course demo page /user/rabbit: is RabbitMQ reachable, and what is flowing through it. */
 @Controller
 public class RabbitMqController {
 
     @Autowired
-    private RabbitMqUtil rabbitMqUtil;
+    private ConnectionFactory connectionFactory;
+
+    @Autowired
+    private AmqpAdmin amqpAdmin;
+
+    @Autowired
+    private Components components;
+
+    @Autowired
+    private EventPublisher eventPublisher;
+
+    @Autowired
+    private NotificationListener notificationListener;
 
     @GetMapping("/user/rabbit")
-    public ModelAndView checkRabbitMqStatus() {
-        ModelAndView modelAndView = new ModelAndView();
-        ConnectionFactory factory = new ConnectionFactory();
-        factory.setHost(RabbitMqUtil.getRabbitMqHost());
-        factory.setPort(Integer.parseInt(RabbitMqUtil.getRabbitMqPort()));
-        factory.setUsername(RabbitMqUtil.getRabbitMqUser());
-        factory.setPassword(RabbitMqUtil.getRabbitMqPassword());
-
-        Connection connection = null;
+    public String checkRabbitMqStatus(final Model model) {
+        model.addAttribute("host", components.getRabbitMqHost());
+        model.addAttribute("port", components.getRabbitMqPort());
+        model.addAttribute("user", components.getRabbitMqUser());
         try {
-            connection = factory.newConnection();
-            if (connection.isOpen()) {
-                modelAndView.setViewName("rabbitmq");
-            } else {
-                modelAndView.setViewName("rabbitmq-error");
+            Connection connection = connectionFactory.createConnection();
+            if (!connection.isOpen()) {
+                model.addAttribute("problem", "The connection to RabbitMQ is closed.");
+                return "rabbitmq-error";
             }
-        } catch (IOException | TimeoutException e) {
-            modelAndView.setViewName("rabbitmq-error");
-        } finally {
-            if (connection != null) {
-                try {
-                    connection.close();
-                } catch (IOException e) {
-                    // Log the exception if needed
-                }
+            Object version = connection.getDelegate().getServerProperties().get("version");
+            model.addAttribute("version", version == null ? "unknown" : version.toString());
+            Properties q = amqpAdmin.getQueueProperties(EventPublisher.QUEUE);
+            if (q != null) {
+                model.addAttribute("queueMessages", q.get(RabbitAdmin.QUEUE_MESSAGE_COUNT));
+                model.addAttribute("queueConsumers", q.get(RabbitAdmin.QUEUE_CONSUMER_COUNT));
             }
+            model.addAttribute("exchange", EventPublisher.EXCHANGE);
+            model.addAttribute("queue", EventPublisher.QUEUE);
+            model.addAttribute("published", eventPublisher.getPublished());
+            model.addAttribute("consumed", notificationListener.getConsumed());
+            model.addAttribute("fallbacks", eventPublisher.getFallbacks());
+            return "rabbitmq";
+        } catch (RuntimeException e) {
+            model.addAttribute("problem", e.getMessage());
+            return "rabbitmq-error";
         }
-        return modelAndView;
     }
 }

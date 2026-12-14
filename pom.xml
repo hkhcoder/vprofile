@@ -159,6 +159,12 @@
             <scope>test</scope>
         </dependency>
         <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <version>${spring-security.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>org.hamcrest</groupId>
             <artifactId>hamcrest</artifactId>
             <version>${hamcrest.version}</version>
@@ -239,6 +245,10 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
                 <version>3.5.1</version>
+                <configuration>
+                    <!-- db_backup.sql seeds MySQL (mysql.sh imports it); the app itself never reads it -->
+                    <packagingExcludes>WEB-INF/classes/db_backup.sql</packagingExcludes>
+                </configuration>
             </plugin>
 
             <!-- Local run without Tomcat: mvn jetty:run (http://localhost:8080) -->

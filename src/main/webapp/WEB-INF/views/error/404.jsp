@@ -1,32 +1,14 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Not Found</title>
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/resources/css/main.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 50px;
-            background-color: #f2f2f2;
-        }
-        h1 {
-            color: #ff4d4d;
-        }
-        p {
-            font-size: 18px;
-        }
-        a {
-            color: #007bff;
-            text-decoration: none;
-        }
-    </style>
-</head>
-<body>
-    <h1>User Not Found</h1>
-    <p>The user you are looking for does not exist. Please try again or <a href="${pageContext.request.contextPath}/login">go back to the login page</a>.</p>
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ include file="/WEB-INF/views/includes/taglibs.jspf" %>
+<c:set var="pageTitle" value="Page not found"/>
+<%@ include file="/WEB-INF/views/includes/head.jspf" %>
+<body class="d-flex align-items-center justify-content-center" style="min-height:100vh">
+<div class="vp-card p-5 text-center" style="max-width:480px">
+    <img src="${contextPath}/resources/img/logo.svg" width="56" height="56" alt="" class="mb-3">
+    <div class="display-6 fw-bold">404</div>
+    <h1 class="h4 fw-bold"><i class="bi bi-signpost-split me-1"></i>Page not found</h1>
+    <p class="vp-muted">We couldn't find that page or user. It may have been deleted.</p>
+    <a class="btn btn-primary px-4" href="${contextPath}/welcome">Go to the home page</a>
+</div>
 </body>
 </html>
