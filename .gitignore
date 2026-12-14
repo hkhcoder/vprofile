@@ -5,3 +5,4 @@ target/
 .vagrant/
 tools/seed/.cache/
 __pycache__/
+.claude
