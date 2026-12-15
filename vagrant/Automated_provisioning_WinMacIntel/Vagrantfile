@@ -42,6 +42,8 @@ Vagrant.configure("2") do |config|
     ai01.vm.hostname = "ai01"
     ai01.vm.network "private_network", ip: "192.168.56.17"
     ai01.vm.provider "virtualbox" do |vb|
+     # the Ubuntu box writes its boot log to a serial port; on Windows that can stall the boot
+     vb.customize ["modifyvm", :id, "--uartmode1", "disconnected"]
      vb.memory = "2048"
      vb.cpus = 2
    end
@@ -67,6 +69,8 @@ Vagrant.configure("2") do |config|
   web01.vm.network "private_network", ip: "192.168.56.11"
 #  web01.vm.network "public_network"
   web01.vm.provider "virtualbox" do |vb|
+     # the Ubuntu box writes its boot log to a serial port; on Windows that can stall the boot
+     vb.customize ["modifyvm", :id, "--uartmode1", "disconnected"]
      vb.gui = true
      vb.memory = "800"
    end

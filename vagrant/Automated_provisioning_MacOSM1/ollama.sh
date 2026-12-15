@@ -31,8 +31,10 @@ echo
 ollama pull $MODEL
 ollama list
 
-# One warm-up question, so the first visitor does not wait for the model to load
+# One warm-up question, so the first visitor does not wait for the model to load.
+# num_thread must match ollama.threads in application.properties, otherwise the
+# first request from the app loads the model a second time.
 curl -s http://localhost:11434/api/generate \
-  -d "{\"model\":\"$MODEL\",\"prompt\":\"Say hello in five words.\",\"stream\":false}" | head -c 300
+  -d "{\"model\":\"$MODEL\",\"prompt\":\"Say hello in five words.\",\"stream\":false,\"options\":{\"num_thread\":2}}" | head -c 300
 echo
 sudo systemctl status ollama --no-pager
