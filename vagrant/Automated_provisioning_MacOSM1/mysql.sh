@@ -2,7 +2,7 @@
 # db01 - MySQL 8.4 LTS on CentOS Stream 9
 DATABASE_PASS='admin123'
 REPO_URL='https://github.com/hkhcoder/vprofile.git'
-REPO_BRANCH='v3-local'
+REPO_BRANCH='v4-ai'
 
 sudo dnf update -y
 sudo dnf install epel-release -y

@@ -3,7 +3,7 @@
 TOMURL="https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.30/bin/apache-tomcat-11.0.30.tar.gz"
 MAVENURL="https://archive.apache.org/dist/maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.zip"
 REPO_URL='https://github.com/hkhcoder/vprofile.git'
-REPO_BRANCH='v3-local'
+REPO_BRANCH='v4-ai'
 
 dnf -y install java-21-openjdk java-21-openjdk-devel
 dnf install git wget rsync unzip zip -y
