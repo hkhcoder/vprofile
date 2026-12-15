@@ -8,7 +8,7 @@
     <div class="vp-post-head">
         <vp:avatar user="${post.author}" size="46"/>
         <div class="flex-grow-1 lh-sm">
-            <a class="vp-name" href="${ctx}/u/${post.author.id}"><c:out value="${post.author.name}"/></a>
+            <a class="vp-name" href="${ctx}/u/${post.author.id}"><c:out value="${post.author.name}"/></a><c:if test="${post.author.username == 'vbot'}"> <span class="vp-bot-badge" title="AI assistant"><i class="bi bi-stars"></i>AI</span></c:if>
             <div class="vp-muted vp-small">
                 <c:if test="${not empty post.author.jobTitle}"><c:out value="${post.author.jobTitle}"/> · </c:if>
                 <a class="vp-muted" href="${ctx}/posts/${post.id}">${post.timeAgo}</a>
@@ -66,7 +66,7 @@
                 <vp:avatar user="${cm.author}" size="32"/>
                 <div>
                     <div class="vp-bubble">
-                        <a class="vp-name" href="${ctx}/u/${cm.author.id}"><c:out value="${cm.author.name}"/></a>
+                        <a class="vp-name" href="${ctx}/u/${cm.author.id}"><c:out value="${cm.author.name}"/></a><c:if test="${cm.author.username == 'vbot'}"> <span class="vp-bot-badge" title="AI assistant"><i class="bi bi-stars"></i>AI</span></c:if>
                         <p><c:out value="${cm.body}"/></p>
                     </div>
                     <div class="vp-muted ms-2" style="font-size:.75rem">${cm.timeAgo}</div>

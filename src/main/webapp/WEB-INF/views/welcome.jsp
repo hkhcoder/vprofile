@@ -36,6 +36,7 @@
                             </c:choose>
                         </div>
                         <div class="d-flex justify-content-between py-1"><span class="vp-muted">Notifications</span><a href="${contextPath}/user/rabbit">via RabbitMQ</a></div>
+                        <div class="d-flex justify-content-between py-1"><span class="vp-muted">AI assistant</span><a href="${contextPath}/user/ai">Ollama on ai01</a></div>
                     </div>
                 </div>
             </div>
@@ -56,19 +57,23 @@
                     <div class="d-flex gap-3">
                         <vp:avatar user="${me}" size="46"/>
                         <div class="flex-grow-1">
-                            <textarea class="form-control" name="body" rows="2" maxlength="1000" data-max="1000" data-counter="#composer-count"
-                                      placeholder="What are you working on, ${fn:escapeXml(me.name)}?"><c:out value="${draft}"/></textarea>
+                            <textarea class="form-control" id="composer-body" name="body" rows="2" maxlength="1000" data-max="1000" data-counter="#composer-count"
+                                      placeholder="What are you working on, ${fn:escapeXml(me.name)}? Tip: mention @vbot to ask the AI."><c:out value="${draft}"/></textarea>
+                            <div class="vp-ai-note vp-small d-none" data-ai-note="#composer-body"></div>
                             <div class="vp-preview d-none" data-preview-wrap>
                                 <img id="composer-preview" alt="Selected picture">
                                 <button type="button" class="btn btn-sm btn-dark rounded-circle position-absolute top-0 start-0 m-2" data-clear-file="#composer-image" aria-label="Remove picture"><i class="bi bi-x-lg"></i></button>
                             </div>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center justify-content-between border-top mt-2 pt-2">
+                    <div class="d-flex align-items-center gap-2 border-top mt-2 pt-2">
                         <label class="btn btn-light btn-sm mb-0">
                             <i class="bi bi-image text-success me-1"></i> Photo
                             <input id="composer-image" class="d-none" type="file" name="image" accept="image/jpeg,image/png,image/gif,image/webp" data-preview="#composer-preview">
                         </label>
+                        <button type="button" class="btn btn-light btn-sm vp-ai-btn" data-ai="${contextPath}/ai/write" data-ai-target="#composer-body"
+                                title="Let the AI on ai01 polish your draft"><i class="bi bi-stars me-1"></i>Improve with AI</button>
+                        <span class="flex-grow-1"></span>
                         <div class="d-flex align-items-center gap-3">
                             <span class="vp-muted vp-small" id="composer-count"></span>
                             <button class="btn btn-primary px-4" type="submit">Post</button>

@@ -19,7 +19,8 @@ import com.visualpathit.account.view.UserSummary;
  * several app servers sit behind a load balancer).
  */
 @ControllerAdvice(assignableTypes = {UserController.class, FeedController.class, ProfileController.class,
-        PeopleController.class, NotificationController.class, RabbitMqController.class})
+        PeopleController.class, NotificationController.class, RabbitMqController.class,
+        AiController.class})
 public class GlobalModelAdvice {
 
     private static final String SERVER_NAME = hostName();

@@ -49,6 +49,10 @@
                 <div class="col-12">
                     <label class="form-label fw-semibold d-flex justify-content-between" for="bio">Bio <span class="vp-muted fw-normal vp-small" id="bio-count"></span></label>
                     <textarea class="form-control" id="bio" name="bio" rows="3" maxlength="280" data-max="280" data-counter="#bio-count"><c:out value="${form.bio}"/></textarea>
+                    <div class="vp-ai-note vp-small d-none" data-ai-note="#bio"></div>
+                    <button type="button" class="btn btn-light btn-sm vp-ai-btn mt-2" data-ai="${contextPath}/ai/bio" data-ai-target="#bio"
+                            data-ai-fields="jobTitle,skills,location" title="Write a bio from your job title and skills">
+                        <i class="bi bi-stars me-1"></i>Suggest a bio with AI</button>
                 </div>
                 <div class="col-12">
                     <label class="form-label fw-semibold" for="skills">Skills <span class="vp-muted fw-normal vp-small">(comma separated)</span></label>

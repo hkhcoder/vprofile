@@ -18,3 +18,11 @@ rabbitmq.port=5672
 rabbitmq.username=test
 rabbitmq.password=test
 
+
+
+#Ollama (AI features). Optional: without it the site works and the AI buttons say "AI is offline".
+ollama.url=http://ai01:11434
+ollama.model=gemma3:1b
+ollama.timeout.seconds=90
+# CPU threads per answer: the number of CPUs of ai01 (0 = let Ollama decide)
+ollama.threads=2

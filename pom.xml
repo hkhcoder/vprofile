@@ -24,6 +24,7 @@
         <spring-security.version>7.2.0</spring-security.version>
         <spring-data-jpa.version>4.2.0</spring-data-jpa.version>
         <spring-amqp.version>4.2.0</spring-amqp.version>
+        <jackson.version>3.3.1</jackson.version>
         <hibernate.version>7.4.15.Final</hibernate.version>
         <mysql-connector.version>26.10.0</mysql-connector.version>
         <commons-dbcp.version>2.14.0</commons-dbcp.version>
@@ -100,6 +101,13 @@
             <groupId>org.springframework.amqp</groupId>
             <artifactId>spring-rabbit</artifactId>
             <version>${spring-amqp.version}</version>
+        </dependency>
+
+        <!-- JSON for the Ollama AI client (and @ResponseBody replies) -->
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
         </dependency>
 
         <!-- Cache: Memcached -->

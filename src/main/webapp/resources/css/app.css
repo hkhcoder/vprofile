@@ -154,3 +154,13 @@ a:hover { text-decoration: underline; }
 .vp-kv dd { margin: 0; word-break: break-word; }
 
 footer.vp-footer { color: var(--vp-muted); font-size: .8rem; }
+
+/* ---- AI features (Phase 3) ---- */
+.vp-ai-btn { color: var(--vp-primary-dark); font-weight: 600; }
+.vp-ai-btn .bi-stars { color: var(--vp-pink); }
+.vp-ai-btn:disabled { opacity: .8; }
+.vp-ai-note { margin-top: .5rem; padding: .45rem .7rem; border-radius: 10px; background: #f5f3ff; color: #4c1d95; }
+.vp-ai-note.text-danger { background: #fef2f2; }
+.vp-ai-answer { white-space: pre-wrap; background: #f5f3ff; border-radius: 12px; padding: 1rem; }
+.vp-bot-badge { display: inline-flex; align-items: center; gap: .2rem; margin-left: .35rem; font-size: .68rem; font-weight: 700; color: #fff;
+  background: var(--vp-gradient); border-radius: 999px; padding: .05rem .45rem; vertical-align: middle; }

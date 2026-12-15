@@ -1,5 +1,6 @@
 <div class="vp-muted vp-small px-2 mt-3">
     <a class="vp-muted" href="${contextPath}/users">All users</a> ·
     <a class="vp-muted" href="${contextPath}/user/rabbit">RabbitMQ</a> ·
+    <a class="vp-muted" href="${contextPath}/user/ai">AI</a> ·
     <a class="vp-muted" href="${contextPath}/people">People</a>
 </div>

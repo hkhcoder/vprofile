@@ -14,6 +14,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.visualpathit.account.messaging.EventPublisher;
 import com.visualpathit.account.messaging.SocialEvent;
+import com.visualpathit.account.messaging.VbotPublisher;
 import com.visualpathit.account.model.Comment;
 import com.visualpathit.account.model.NotificationType;
 import com.visualpathit.account.model.Post;
@@ -64,6 +65,9 @@ public class PostService {
     @Autowired
     private EventPublisher eventPublisher;
 
+    @Autowired
+    private VbotPublisher vbotPublisher;
+
     @Transactional
     public Post create(final User author, final String text, final MultipartFile image) {
         String body = text == null ? "" : text.strip();
@@ -80,6 +84,9 @@ public class PostService {
         post.setImageId(imageService.store(image, author.getId(), ImageService.Kind.POST));
         postRepository.save(post);
         profileService.evict(author.getId());
+        if (VbotPublisher.mentionsVbot(body) && !isVbot(author)) {
+            vbotPublisher.request(post.getId(), 0);
+        }
         return post;
     }
 
@@ -135,6 +142,13 @@ public class PostService {
         commentRepository.save(c);
         postRepository.addComments(postId, 1);
         eventPublisher.publish(new SocialEvent(NotificationType.COMMENT, me.getId(), post.getAuthor().getId(), postId));
+        if (VbotPublisher.mentionsVbot(body) && !isVbot(me)) {
+            vbotPublisher.request(postId, c.getId() == null ? 0 : c.getId());
+        }
+    }
+
+    private static boolean isVbot(final User user) {
+        return VbotPublisher.USERNAME.equals(user.getUsername());
     }
 
     /**

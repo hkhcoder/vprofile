@@ -582,6 +582,35 @@ def draw_cover(r):
     return img
 
 
+def draw_robot():
+    """vBot's avatar: a friendly robot head on a violet-pink gradient."""
+    S = 512
+    img = gradient((S, S), "#6d5efc", "#ec4899")
+    d = ImageDraw.Draw(img)
+    cx, cy = S // 2, int(S * 0.50)
+    white, dark, glow = "#f8fafc", "#1f2330", "#67e8f9"
+    d.line((cx, cy - 150, cx, cy - 110), fill=white, width=14)          # antenna
+    d.ellipse((cx - 24, cy - 182, cx + 24, cy - 134), fill=glow)
+    d.rounded_rectangle((cx - 190, cy - 40, cx - 150, cy + 50), radius=18, fill=white)   # ears
+    d.rounded_rectangle((cx + 150, cy - 40, cx + 190, cy + 50), radius=18, fill=white)
+    d.rounded_rectangle((cx - 160, cy - 115, cx + 160, cy + 130), radius=70, fill=white)  # head
+    d.rounded_rectangle((cx - 125, cy - 75, cx + 125, cy + 60), radius=55, fill=dark)    # visor
+    for sx in (-1, 1):                                                    # eyes
+        d.ellipse((cx + sx * 55 - 26, cy - 35, cx + sx * 55 + 26, cy + 17), fill=glow)
+    d.arc((cx - 45, cy - 5, cx + 45, cy + 45), 20, 160, fill=glow, width=10)  # smile
+    return img.resize((256, 256), Image.LANCZOS)
+
+
+VBOT_ID = 64
+VBOT_INTRO = ("Hi, I'm vBot 🤖 Mention @vbot in a post or comment and I'll reply in a minute or so. "
+              "I'm a small AI model running on Ollama on the ai01 server. Your question travels to me "
+              "through RabbitMQ, so the site stays fast while I think.")
+VBOT_QUESTION = "@vbot what's the difference between a Docker image and a container?"
+VBOT_ANSWER = ("An image is the read-only template: your app plus everything it needs, built from a Dockerfile. "
+               "A container is a running instance of that image, with its own writable layer. "
+               "One image, many containers! 🐳")
+
+
 def find_font(names, size):
     dirs = ["C:/Windows/Fonts", "/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/dejavu",
             "/System/Library/Fonts", "/Library/Fonts", "/usr/share/fonts/TTF"]
@@ -913,6 +942,35 @@ def main():
         if (a, ADMIN_ID) not in follows:
             follows.add((a, ADMIN_ID))
             follow_rows.append((a, ADMIN_ID, m))
+
+    # ---- vBot, the AI assistant (Phase 3). Added after every random draw above, so the rest
+    # of the sample data stays exactly the same; it gets the next free ids.
+    vr = random.Random(VBOT_ID)
+    vbot = dict(id=VBOT_ID, username="vbot", email="vbot@example.com", password=DEMO_HASH, display="vBot",
+                job="AI assistant", location="ai01 · Ollama", skills="Linux, Docker, Kubernetes, CI/CD, Answers",
+                bio="I answer DevOps questions. Mention @vbot in a post or comment. Powered by a small "
+                    "open model on Ollama, so double-check what I say! 🤖",
+                joined=2 * MINUTES_PER_DAY)
+    vbot["avatar"] = add_image(jpeg(draw_robot(), 86), 256, 256, VBOT_ID, vbot["joined"])
+    vc = draw_cover(vr)
+    vbot["cover"] = add_image(jpeg(vc, 78), vc.width, vc.height, VBOT_ID, vbot["joined"])
+    users.append(vbot)
+    ids.append(VBOT_ID)
+    # the admin and a few others follow vBot; the asker is someone the admin follows
+    asker = min(t for f, t in follows if f == ADMIN_ID)
+    for f, m in ((ADMIN_ID, 2000), (asker, 1900), (22, 1500), (31, 1200)):
+        follows.add((f, VBOT_ID))
+        follow_rows.append((f, VBOT_ID, m))
+    intro = dict(id=len(posts) + 1, author=VBOT_ID, body=VBOT_INTRO, image=None, minutes=15, likes=[], comments=[])
+    question = dict(id=len(posts) + 2, author=asker, body=VBOT_QUESTION, image=None, minutes=8, likes=[],
+                    comments=[VBOT_ID])
+    posts += [intro, question]
+    for liker, m in ((ADMIN_ID, 14), (22, 12), (31, 10)):
+        like_rows.append((liker, intro["id"], m))
+        intro["likes"].append(liker)
+    comment_rows.append((question["id"], VBOT_ID, VBOT_ANSWER, 7))
+    notif_rows += [(asker, VBOT_ID, "COMMENT", question["id"], False, 7),
+                   (VBOT_ID, ADMIN_ID, "FOLLOW", None, True, 2000)]
     notif_rows.sort(key=lambda n: -n[5])
 
     # ---- write SQL

@@ -21,6 +21,8 @@ location / {
   proxy_set_header Host \$http_host;
   proxy_set_header X-Real-IP \$remote_addr;
   proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+  # the AI buttons wait for the model on ai01, which can take a while on a CPU
+  proxy_read_timeout 120s;
 
 }
 

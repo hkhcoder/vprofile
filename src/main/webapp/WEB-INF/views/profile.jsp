@@ -14,7 +14,7 @@
             <div class="d-flex flex-wrap align-items-end gap-3">
                 <div class="vp-profile-avatar"><vp:avatar user="${profile.summary}" size="132" link="false" cssClass="vp-ring"/></div>
                 <div class="flex-grow-1 pt-2">
-                    <h1 class="h3 fw-bold mb-0"><c:out value="${profile.name}"/></h1>
+                    <h1 class="h3 fw-bold mb-0"><c:out value="${profile.name}"/><c:if test="${profile.username == 'vbot'}"> <span class="vp-bot-badge fs-6" title="AI assistant"><i class="bi bi-stars"></i>AI</span></c:if></h1>
                     <div class="vp-muted">@<c:out value="${profile.username}"/></div>
                 </div>
                 <div class="pb-1">

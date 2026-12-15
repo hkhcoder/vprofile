@@ -21,6 +21,7 @@
                         <li><h6 class="dropdown-header">Course demo pages</h6></li>
                         <li><a class="dropdown-item" href="${contextPath}/users"><i class="bi bi-lightning-charge me-2"></i>All users (Memcached)</a></li>
                         <li><a class="dropdown-item" href="${contextPath}/user/rabbit"><i class="bi bi-envelope-paper me-2"></i>RabbitMQ status</a></li>
+                        <li><a class="dropdown-item" href="${contextPath}/user/ai"><i class="bi bi-stars me-2"></i>AI assistant (Ollama)</a></li>
                     </ul>
                 </div>
                 <div class="dropdown ms-1">

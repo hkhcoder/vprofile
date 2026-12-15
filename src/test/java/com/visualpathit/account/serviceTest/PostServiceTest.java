@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -18,9 +19,11 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import com.visualpathit.account.messaging.EventPublisher;
 import com.visualpathit.account.messaging.SocialEvent;
+import com.visualpathit.account.messaging.VbotPublisher;
 import com.visualpathit.account.model.Comment;
 import com.visualpathit.account.model.NotificationType;
 import com.visualpathit.account.model.Post;
@@ -47,6 +50,8 @@ class PostServiceTest {
     private ProfileService profileService;
     @Mock
     private EventPublisher eventPublisher;
+    @Mock
+    private VbotPublisher vbotPublisher;
 
     @InjectMocks
     private PostService postService;
@@ -140,5 +145,44 @@ class PostServiceTest {
         verify(postRepository, never()).delete(any());
         assertTrue(postService.delete(author, 10L));
         verify(postRepository).delete(post);
+    }
+
+    @Test
+    void mentioningVbotInACommentAsksVbot() {
+        when(postRepository.findById(10L)).thenReturn(Optional.of(post));
+        when(commentRepository.save(any(Comment.class))).thenAnswer(inv -> {
+            Comment c = inv.getArgument(0);
+            ReflectionTestUtils.setField(c, "id", 55L);
+            return c;
+        });
+        postService.comment(me, 10L, "@vbot how do I roll back a deployment?");
+        verify(vbotPublisher).request(10L, 55L);
+    }
+
+    @Test
+    void mentioningVbotInAPostAsksVbot() {
+        when(postRepository.save(any(Post.class))).thenAnswer(inv -> {
+            Post p = inv.getArgument(0);
+            p.setId(77L);
+            return p;
+        });
+        postService.create(me, "Hey @VBot, what is a sidecar container?", null);
+        verify(vbotPublisher).request(77L, 0L);
+    }
+
+    @Test
+    void vbotDoesNotAnswerItself() {
+        User vbot = user(64);
+        vbot.setUsername(VbotPublisher.USERNAME);
+        when(postRepository.findById(10L)).thenReturn(Optional.of(post));
+        postService.comment(vbot, 10L, "Ask @vbot anything!");
+        verify(vbotPublisher, never()).request(anyLong(), anyLong());
+    }
+
+    @Test
+    void noMentionNoRequest() {
+        when(postRepository.findById(10L)).thenReturn(Optional.of(post));
+        postService.comment(me, 10L, "Write to me at me@vbot.example");
+        verify(vbotPublisher, never()).request(anyLong(), anyLong());
     }
 }
