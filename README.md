@@ -71,7 +71,7 @@ the Vagrant scripts sets `client_max_body_size 12m`.
 
 ## AI features (Ollama)
 The ai01 VM runs [Ollama](https://ollama.com) with a small open model (`gemma3:1b`,
-about 800 MB) on the CPU. ai01 needs about 3 GB of RAM; answers take roughly 5 to 30
+about 800 MB) on the CPU. ai01 gets 2 GB of RAM (the model uses about 1 GB; give it more if you try a bigger model). Answers take roughly 2 to 30
 seconds, depending on your computer.
 
 | Feature | How the app uses the AI |
