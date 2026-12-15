@@ -1,5 +1,5 @@
 #JDBC Configutation for Database Connection
-jdbc.driverClassName=com.mysql.jdbc.Driver
+jdbc.driverClassName=com.mysql.cj.jdbc.Driver
 jdbc.url=jdbc:mysql://dbhost:3306/accounts?useUnicode=true&characterEncoding=UTF-8&zeroDateTimeBehavior=convertToNull
 jdbc.username=db_user
 jdbc.password=db_password
@@ -18,8 +18,11 @@ rabbitmq.port=5672
 rabbitmq.username=test
 rabbitmq.password=test
 
-#Elasticesearch Configuration
-elasticsearch.host =192.168.1.85
-elasticsearch.port =9300
-elasticsearch.cluster=vprofile
-elasticsearch.node=vprofilenode
+
+
+#Ollama (AI features). Optional: without it the site works and the AI buttons say "AI is offline".
+ollama.url=http://ai01:11434
+ollama.model=gemma3:1b
+ollama.timeout.seconds=90
+# CPU threads per answer: the number of CPUs of ai01 (0 = let Ollama decide)
+ollama.threads=2

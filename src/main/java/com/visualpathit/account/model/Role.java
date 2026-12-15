@@ -1,54 +1,52 @@
 package com.visualpathit.account.model;
 
-import javax.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.Table;
+
+import java.io.Serializable;
 import java.util.Set;
-/**{@author imrant} !*/
+
+/** A security role such as ROLE_USER. */
 @Entity
 @Table(name = "role")
-public class Role {
-	/** the id field !*/
-    private Long id;
-    /** the name field !*/
-    private String name;
-    /** the user field !*/
-    private Set<User> users;
-    /** {@inheritDoc}} !*/
+public class Role implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    /**
-     * {@link Role#id}
-     !*/
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+
+    @ManyToMany(mappedBy = "roles")
+    private Set<User> users;
+
     public Long getId() {
         return id;
     }
-    /** {@inheritDoc}} !*/
-    public  void setId(final Long id) {
+
+    public void setId(final Long id) {
         this.id = id;
     }
-    /**
-     * {@link Role#name}
-     !*/
+
     public String getName() {
         return name;
     }
-    /** {@inheritDoc}} !*/
-    public  void setName(final String name) {
+
+    public void setName(final String name) {
         this.name = name;
     }
-    /**
-     * {@inheritDoc}} 
-     !*/
-    @ManyToMany(fetch = FetchType.EAGER, mappedBy = "roles",cascade = CascadeType.ALL)
-    /**
-     * {@link Role#id}
-     !*/
-    public Set <User> getUsers() {
+
+    public Set<User> getUsers() {
         return users;
     }
-    /**
-     * {@inheritDoc}} 
-     !*/
-    public final void setUsers(Set<User> users) {
+
+    public void setUsers(final Set<User> users) {
         this.users = users;
     }
 }

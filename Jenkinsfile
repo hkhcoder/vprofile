@@ -1,11 +1,11 @@
 pipeline {
     
 	agent any
-        
+	
 	tools {
-	  jdk "JDK17"	
-          maven "MAVEN3.9"
-        }
+	jdk "JDK21"	
+        maven "MAVEN3.9"
+    }
 	
     environment {
         NEXUS_VERSION = "nexus3"
@@ -66,9 +66,9 @@ pipeline {
                    -Dsonar.projectName=vprofile-repo \
                    -Dsonar.projectVersion=1.0 \
                    -Dsonar.sources=src/ \
-                   -Dsonar.java.binaries=target/test-classes/com/visualpathit/account/controllerTest/ \
-                   -Dsonar.junit.reportsPath=target/surefire-reports/ \
-                   -Dsonar.jacoco.reportsPath=target/jacoco.exec \
+                   -Dsonar.java.binaries=target/classes \
+                   -Dsonar.junit.reportPaths=target/surefire-reports/ \
+                   -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml \
                    -Dsonar.java.checkstyle.reportPaths=target/checkstyle-result.xml'''
             }
 

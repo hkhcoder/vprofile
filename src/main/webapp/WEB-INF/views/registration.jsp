@@ -1,112 +1,77 @@
-<%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
-
-<c:set var="contextPath" value="${pageContext.request.contextPath}"/>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <meta name="description" content="">
-    <meta name="author" content="">
-
-    <title>SIGNUP</title>
-
-    <link href="${contextPath}/resources/css/bootstrap.min.css" rel="stylesheet">
-    <link href="${contextPath}/resources/css/common.css" rel="stylesheet">
-    <link href="${contextPath}/resources/css/profile.css" rel="stylesheet">
-	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="stylesheet" href="https://bootswatch.com/cosmo/bootstrap.min.css">
-
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
-   </head>
-
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ include file="/WEB-INF/views/includes/taglibs.jspf" %>
+<c:set var="pageTitle" value="Create account"/>
+<%@ include file="/WEB-INF/views/includes/head.jspf" %>
 <body>
-<div class="mainbody container-fluid">
-    <div class="row">
-        <div class="navbar-wrapper">
-            <div class="container-fluid">
-                <div class="navbar navbar-custom navbar-static-top" role="navigation">
-                    <div class="container-fluid">
-                        <div class="navbar-header">
-                            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                                <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span><span
-                                    class="icon-bar"></span><span class="icon-bar"></span>
-                            </button>
-                            <a class="navbar-brand" href="${contextPath}/index" >VISUAL PATH</a>
-                            <i class="brand_network"><small><small>VProfile</small></small></i>
-                        </div>
-                        <div class="navbar-collapse collapse">
-                            <ul class="nav navbar-nav">
-                                <li><a href="#">TECHNOLOGIES</a></li>
-                                <li><a href="#">ABOUT</a></li>
-                                <li><a href="#">BLOG</a></li>
-                            </ul>
-                            <div class="navbar-collapse navbar-right collapse">
-	                            <ul class="nav navbar-nav">
-	                        	 <li><a href="${contextPath}/login">LOGIN</a></li>
-	                        	 <li><a href="${contextPath}/registration">SIGN UP</a></li>
-	                       	 	</ul>
-                            </div>
-                            
-                         </div>
-                         
+<div class="vp-auth">
+    <section class="vp-auth-hero">
+        <div class="vp-blob" style="width:420px;height:420px;right:-120px;top:-140px"></div>
+        <div class="vp-blob" style="width:260px;height:260px;left:-80px;bottom:-60px"></div>
+        <div class="position-relative">
+            <div class="d-flex align-items-center gap-2 mb-5">
+                <img src="${contextPath}/resources/img/logo.svg" width="44" height="44" alt="">
+                <span class="fs-3 fw-bold">vProfile</span>
+            </div>
+            <h1 class="mb-3">Join the community.</h1>
+            <p class="mb-4">Share your DevOps journey: pipelines, clusters, outages and coffee. Follow people, like posts, and learn from each other.</p>
+            <ul class="list-unstyled fs-5">
+                <li class="mb-2"><i class="bi bi-check-circle-fill me-2"></i>Post updates with pictures</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill me-2"></i>Follow engineers and get a personal feed</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill me-2"></i>Likes, comments and notifications</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="vp-auth-form">
+        <div class="inner">
+            <h2 class="fw-bold mb-1">Create your account</h2>
+            <p class="vp-muted mb-4">It takes less than a minute.</p>
+
+            <form:form method="POST" modelAttribute="userForm" action="${contextPath}/registration" novalidate="novalidate">
+                <vp:csrf/>
+                <spring:bind path="displayName">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="displayName">Your name</label>
+                        <form:input path="displayName" id="displayName" cssClass="form-control ${status.error ? 'is-invalid' : ''}" placeholder="e.g. Priya Sharma" maxlength="60" autofocus="true"/>
+                        <form:errors path="displayName" cssClass="invalid-feedback d-block"/>
                     </div>
+                </spring:bind>
+                <spring:bind path="username">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="username">Username</label>
+                        <form:input path="username" id="username" cssClass="form-control ${status.error ? 'is-invalid' : ''}" placeholder="6-32 letters, numbers, . _ -" autocomplete="username"/>
+                        <form:errors path="username" cssClass="invalid-feedback d-block"/>
+                    </div>
+                </spring:bind>
+                <spring:bind path="userEmail">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="userEmail">Email <span class="vp-muted fw-normal">(optional)</span></label>
+                        <form:input path="userEmail" id="userEmail" type="email" cssClass="form-control ${status.error ? 'is-invalid' : ''}" autocomplete="email"/>
+                        <form:errors path="userEmail" cssClass="invalid-feedback d-block"/>
+                    </div>
+                </spring:bind>
+                <div class="row g-2 mb-4">
+                    <spring:bind path="password">
+                        <div class="col-sm-6">
+                            <label class="form-label fw-semibold" for="password">Password</label>
+                            <form:password path="password" id="password" cssClass="form-control ${status.error ? 'is-invalid' : ''}" autocomplete="new-password"/>
+                            <form:errors path="password" cssClass="invalid-feedback d-block"/>
+                        </div>
+                    </spring:bind>
+                    <spring:bind path="passwordConfirm">
+                        <div class="col-sm-6">
+                            <label class="form-label fw-semibold" for="passwordConfirm">Confirm password</label>
+                            <form:password path="passwordConfirm" id="passwordConfirm" cssClass="form-control ${status.error ? 'is-invalid' : ''}" autocomplete="new-password"/>
+                            <form:errors path="passwordConfirm" cssClass="invalid-feedback d-block"/>
+                        </div>
+                    </spring:bind>
                 </div>
-            </div>
- 		</div>
-	</div>
+                <button class="btn btn-gradient w-100 py-2 fs-5" type="submit">Create account</button>
+            </form:form>
+
+            <p class="text-center mt-4 mb-0">Already have an account? <a class="fw-semibold" href="${contextPath}/login">Log in</a></p>
+        </div>
+    </section>
 </div>
-
-<div class="container">
-
-    <form:form method="POST" modelAttribute="userForm" class="form-signin">
-        <h2 class="form-signin-heading" align="center">SIGN UP</h2>
-        <img  class="logo" src="${contextPath}/resources/Images/visualpathlogo3.png" />
-        <spring:bind path="username">
-            <div class="form-group ${status.error ? 'has-error' : ''}">
-                <form:input type="text" path="username" class="form-control" placeholder="Username"
-                            autofocus="true"></form:input>
-                <form:errors path="username"></form:errors>
-            </div>
-        </spring:bind>
-        <spring:bind path="userEmail">
-            <div class="form-group ${status.error ? 'has-error' : ''}">
-                <form:input type="text" path="userEmail" class="form-control" placeholder="Email Id"
-                            autofocus="true"></form:input>
-                <form:errors path="userEmail"></form:errors>
-            </div>
-        </spring:bind>
-
-        <spring:bind path="password">
-            <div class="form-group ${status.error ? 'has-error' : ''}">
-                <form:input type="password" path="password" class="form-control" placeholder="Password"></form:input>
-                <form:errors path="password"></form:errors>
-            </div>
-        </spring:bind>
-
-        <spring:bind path="passwordConfirm">
-            <div class="form-group ${status.error ? 'has-error' : ''}">
-                <form:input type="password" path="passwordConfirm" class="form-control"
-                            placeholder="Confirm password"></form:input>
-                <form:errors path="passwordConfirm"></form:errors>
-            </div>
-        </spring:bind>
-
-        <button class="btn btn-custom btn-lg  btn-block" type="submit">SIGN UP</button>
-    </form:form>
-
-</div>
-<!-- /container -->
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
-<script src="${contextPath}/resources/js/bootstrap.min.js"></script>
 </body>
 </html>

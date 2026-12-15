@@ -1,0 +1,19 @@
+[Unit]
+Description=Tomcat
+After=network.target
+
+[Service]
+User=tomcat
+Group=tomcat
+WorkingDirectory={{ tomcat_home }}
+Environment=JAVA_HOME={{ java_home }}
+Environment=CATALINA_HOME={{ tomcat_home }}
+Environment=CATALINA_BASE={{ tomcat_home }}
+ExecStart={{ tomcat_home }}/bin/catalina.sh run
+ExecStop={{ tomcat_home }}/bin/shutdown.sh
+SyslogIdentifier=tomcat
+RestartSec=10
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

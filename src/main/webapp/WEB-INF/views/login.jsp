@@ -1,95 +1,54 @@
-<%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
-
-<c:set var="contextPath" value="${pageContext.request.contextPath}"/>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <meta name="description" content="">
-    <meta name="author" content="">
-
-    <title>LOGIN</title>
-
-    <link href="${contextPath}/resources/css/bootstrap.min.css" rel="stylesheet">
-    <link href="${contextPath}/resources/css/common.css" rel="stylesheet">
-
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
-    <head>
-    <title>Welcome</title>
-    <link href="${contextPath}/resources/css/profile.css" rel="stylesheet">
-	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="stylesheet" href="https://bootswatch.com/cosmo/bootstrap.min.css">
-</head>
-</head>
-
-<body background = "${contextPath}/resources/Images/login-background.png">
-
-<div class="mainbody container-fluid">
-    <div class="row">
-        <div class="navbar-wrapper">
-            <div class="container-fluid">
-                <div class="navbar navbar-custom navbar-static-top" role="navigation">
-                    <div class="container-fluid">
-                        <div class="navbar-header">
-                            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                                <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span><span
-                                    class="icon-bar"></span><span class="icon-bar"></span>
-                            </button>
-                            <a class="navbar-brand" href="${contextPath}/index">HKH Infotech</a>
-                            <i class="brand_network"><small><small>VProfile</small></small></i>
-                        </div>
-                        <div class="navbar-collapse collapse">
-                            <ul class="nav navbar-nav">
-                                <li><a href="#">TECHNOLOGIES</a></li>
-                                <li><a href="#">ABOUT</a></li>
-                                <li><a href="#">BLOG</a></li>
-                            </ul>
-                            <div class="navbar-collapse navbar-right collapse">
-	                            <ul class="nav navbar-nav">
-	                        	 <li><a href="${contextPath}/login">LOGIN</a></li>
-	                        	 <li><a href="${contextPath}/registration">SIGN UP</a></li>
-	                       	 	</ul>
-                            </div>
-                            
-                         </div>
-                         
-                    </div>
-                </div>
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ include file="/WEB-INF/views/includes/taglibs.jspf" %>
+<c:set var="pageTitle" value="Log in"/>
+<%@ include file="/WEB-INF/views/includes/head.jspf" %>
+<body>
+<div class="vp-auth">
+    <section class="vp-auth-hero">
+        <div class="vp-blob" style="width:420px;height:420px;right:-120px;top:-140px"></div>
+        <div class="vp-blob" style="width:260px;height:260px;left:-80px;bottom:-60px"></div>
+        <div class="position-relative">
+            <div class="d-flex align-items-center gap-2 mb-5">
+                <img src="${contextPath}/resources/img/logo.svg" width="44" height="44" alt="" style="filter:drop-shadow(0 4px 10px rgba(0,0,0,.2))">
+                <span class="fs-3 fw-bold">vProfile</span>
             </div>
- 		</div>
-	</div>
-</div>
-<div class="container">
-	
-    <form method="POST" action="${contextPath}/login" class="form-signin">
-        <h2 class="form-heading" align="center"> WELCOME! </h2>
-		<img  class="logo" src="${contextPath}/resources/Images/hkh-infotech-logo.png" />
-        <div class="form-group ${error != null ? 'has-error' : ''}">
-            <span>${message}</span>
-            <input name="username" type="text" class="form-control" placeholder="Username"/>
-            <input name="password" type="password" class="form-control" placeholder="Password"/>
-            <span>${error}</span>
-            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
-
-            <button class="btn btn-custom-LOGIN btn-lg  btn-block" type="submit">LOGIN</button>
-            <h4 class="text-center"><a href="${contextPath}/registration">SIGN UP</a></h4>
+            <h1 class="mb-3">Where DevOps people<br>share what they build.</h1>
+            <p class="mb-5">Post your wins, follow engineers you admire, and see what the community is shipping today.</p>
+            <div class="vp-float"><i class="bi bi-heart-fill text-danger fs-4"></i><div><strong>Priya</strong> liked your post<br><span class="vp-muted">"Pipeline down to 4 minutes 🚀"</span></div></div>
+            <div class="vp-float ms-5"><i class="bi bi-person-plus-fill text-primary fs-4"></i><div><strong>Marcus</strong> started following you</div></div>
+            <div class="vp-float ms-3"><i class="bi bi-chat-dots-fill text-info fs-4"></i><div><strong>Aisha</strong>: "Which Helm chart did you use?"</div></div>
         </div>
+    </section>
 
-    </form>
+    <section class="vp-auth-form">
+        <div class="inner">
+            <div class="d-lg-none text-center mb-4"><img src="${contextPath}/resources/img/logo.svg" width="56" height="56" alt=""></div>
+            <h2 class="fw-bold mb-1">Welcome back</h2>
+            <p class="vp-muted mb-4">Log in to see what your network is up to.</p>
 
+            <c:if test="${not empty error}">
+                <div class="alert alert-danger border-0" role="alert"><i class="bi bi-exclamation-circle me-1"></i><c:out value="${error}"/></div>
+            </c:if>
+            <c:if test="${not empty message}">
+                <div class="alert alert-success border-0" role="status"><i class="bi bi-check-circle me-1"></i><c:out value="${message}"/></div>
+            </c:if>
+
+            <form method="post" action="${contextPath}/login">
+                <vp:csrf/>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="username">Username</label>
+                    <input class="form-control" id="username" name="username" type="text" autocomplete="username" required autofocus>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold" for="password">Password</label>
+                    <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <button class="btn btn-gradient w-100 py-2 fs-5" type="submit">Log in</button>
+            </form>
+
+            <p class="text-center mt-4 mb-0">New here? <a class="fw-semibold" href="${contextPath}/registration">Create an account</a></p>
+        </div>
+    </section>
 </div>
-<!-- /container -->
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
-<script src="${contextPath}/resources/js/bootstrap.min.js"></script>
 </body>
 </html>

@@ -1,0 +1,12 @@
+<c:if test="${not empty message}">
+    <div class="alert alert-success border-0 shadow-sm alert-dismissible fade show" role="status">
+        <i class="bi bi-check-circle me-1"></i><c:out value="${message}"/>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+</c:if>
+<c:if test="${not empty error}">
+    <div class="alert alert-danger border-0 shadow-sm alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-1"></i><c:out value="${error}"/>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+</c:if>

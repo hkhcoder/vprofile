@@ -1,0 +1,8 @@
+<footer class="vp-footer text-center py-4">
+    vProfile · Decoding DevOps project
+    <c:if test="${not empty serverName}"> · served by <strong><c:out value="${serverName}"/></strong></c:if>
+</footer>
+<script src="${contextPath}/resources/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="${contextPath}/resources/js/app.js"></script>
+</body>
+</html>

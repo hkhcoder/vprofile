@@ -1,93 +1,32 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-<%@ taglib  uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<c:set var="contextPath" value="${pageContext.request.contextPath}"/>
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html>
-<head>
-    <title>allUser</title>
-  <link href="${contextPath}/resources/css/bootstrap.min.css" rel="stylesheet">
-  <link href="${contextPath}/resources/css/profile.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="stylesheet" href="https://bootswatch.com/cosmo/bootstrap.min.css">
-  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-</head>
-
-<style>
-body{  
-  padding-top: 2cm;
-  background-image: url("${contextPath}/resources/Images/background.png");
-  background-color: #cccccc;
-}
-.container {
-  border-style: solid;
-  width: 80%;
-  background-color:#ffffff;
-  position: relative;
-}
-</style>
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ include file="/WEB-INF/views/includes/taglibs.jspf" %>
+<c:set var="pageTitle" value="All users"/>
+<c:set var="activeNav" value="stack"/>
+<%@ include file="/WEB-INF/views/includes/head.jspf" %>
 <body>
-	<div class="mainbody container-fluid">
-    <div class="row">
-        <div class="navbar-wrapper">
-            <div class="container-fluid">
-                <div class="navbar navbar-custom navbar-static-top" role="navigation">
-                    <div class="container-fluid">
-                        <div class="navbar-header">
-                            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                                <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span><span
-                                    class="icon-bar"></span><span class="icon-bar"></span>
-                            </button>
-                            <a class="navbar-brand" href="${contextPath}/index">VISUAL PATH</a>
-                            <i class="brand_network"><small><small>VProfile</small></small></i>
-                        </div>
-                        <div class="navbar-collapse collapse">
-                            <ul class="nav navbar-nav">
-                                <li><a href="#technologies">TECHNOLOGIES</a></li>
-                                <li><a href="#about">ABOUT</a></li>
-                                <li><a href="#contact">CONTACT</a></li>
-                                <li><a href="#">BLOG</a></li>
-                            </ul>
-                            <div class="navbar-collapse navbar-right collapse">
-	                            <ul class="nav navbar-nav">
-	                        	 <li><a href="${contextPath}/login">LOGIN</a></li>
-	                        	 <li><a href="${contextPath}/registration">SIGN UP</a></li>
-	                       	 	</ul>
-                            </div>
-                            
-                         </div>
-                         
-                    </div>
-                </div>
-            </div>
- 		</div>
-	</div>
-</div>
-<!-- Header -->    
-	<div class="container">
-	<div class="table-responsive">
-	<h2 align="center"> Users List</h2> 
-    <table class="table table-bordered">
-        <tr>
-            <th>User Name</th>
-            <th>User Id</th>
-        </tr>
-        <c:forEach items="${users}" var="user">
-      	<tr>
-      	  <td>
-              <c:out value="${user.username}"/>
-          </td>
-      	  <td>
-              <a href="users/${user.id}" class="btn btn-info" role="button"><c:out value="${user.id}"/> </a>
-          </td> 
-     	</tr>
-		</c:forEach>
-		
-    </table>
+<%@ include file="/WEB-INF/views/includes/nav.jspf" %>
+<main class="container py-4" style="max-width:980px">
+    <div class="vp-demo-head mb-3">
+        <h1 class="h4 fw-bold mb-1"><i class="bi bi-lightning-charge me-1"></i>All users: Memcached demo</h1>
+        <p class="mb-0 opacity-75">Click a user ID. The first visit reads the user from <strong>MySQL</strong> (db01) and stores it in
+            <strong>Memcached</strong> (mc01) for 15 minutes. Click it again and it comes straight from the cache.</p>
     </div>
+    <div class="vp-card p-2">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th class="ps-3">ID</th><th>User</th><th>Username</th><th class="d-none d-md-table-cell">Email</th></tr></thead>
+                <tbody>
+                <c:forEach items="${users}" var="u" varStatus="st">
+                    <tr>
+                        <td class="ps-3"><a class="btn btn-sm btn-primary" href="${contextPath}/users/${u.id}">${u.id}</a></td>
+                        <td><div class="d-flex align-items-center gap-2"><vp:avatar user="${u}" size="34"/><a class="vp-name" href="${contextPath}/u/${u.id}"><c:out value="${u.name}"/></a></div></td>
+                        <td class="vp-muted"><c:out value="${u.username}"/></td>
+                        <td class="vp-muted d-none d-md-table-cell"><c:out value="${emails[st.index]}"/></td>
+                    </tr>
+                </c:forEach>
+                </tbody>
+            </table>
+        </div>
     </div>
-</body>
-</html>
+</main>
+<%@ include file="/WEB-INF/views/includes/footer.jspf" %>

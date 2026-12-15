@@ -1,0 +1,10 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
+<%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
+<%@ taglib prefix="vp" tagdir="/WEB-INF/tags" %>
+<c:set var="contextPath" value="${pageContext.request.contextPath}"/>
+<%-- Path of the page being shown (without the context path), used to come back here after a form post --%>
+<c:set var="fwdUri" value="${requestScope['jakarta.servlet.forward.request_uri']}"/>
+<c:set var="fwdQuery" value="${requestScope['jakarta.servlet.forward.query_string']}"/>
+<c:set var="returnTo" value="${fn:substring(fwdUri, fn:length(contextPath), -1)}${empty fwdQuery ? '' : '?'}${fwdQuery}"/>

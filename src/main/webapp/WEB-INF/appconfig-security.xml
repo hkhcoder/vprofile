@@ -1,30 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <beans:beans xmlns="http://www.springframework.org/schema/security"
-             xmlns:beans="http://www.springframework.org/schema/beans"
-             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-             xsi:schemaLocation="http://www.springframework.org/schema/beans
-		http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
-		http://www.springframework.org/schema/security
-		http://www.springframework.org/schema/security/spring-security.xsd" >
+	xmlns:beans="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+						http://www.springframework.org/schema/security http://www.springframework.org/schema/security/spring-security.xsd">
 
-    <http auto-config="true">
-        <intercept-url pattern="/" access="hasRole('ROLE_USER')"/>
-        <intercept-url pattern="/welcome" access="hasRole('ROLE_USER')"/>
-        <form-login login-page="/login" default-target-url="/welcome" authentication-failure-url="/login?error" username-parameter="username" password-parameter="password"/>
-        <logout logout-success-url="/login?logout" />
-	<csrf disabled="true"/>
-    </http>
+	<!--
+		Who may open what. Rules are checked top to bottom; the first match wins.
+		Everything except the login page, registration and static files needs a login.
+	-->
+	<http>
+		<intercept-url pattern="/login" access="permitAll" />
+		<intercept-url pattern="/registration" access="permitAll" />
+		<intercept-url pattern="/resources/**" access="permitAll" />
+		<intercept-url pattern="/favicon.ico" access="permitAll" />
+		<intercept-url pattern="/**" access="isAuthenticated()" />
 
-    <authentication-manager alias="authenticationManager">
-        <authentication-provider user-service-ref="userDetailsServiceImpl">
-            <password-encoder ref="encoder"></password-encoder>
-        </authentication-provider>
-    </authentication-manager>
+		<!-- Spring Security handles POST /login itself and sends bad logins back to /login?error -->
+		<form-login login-page="/login"
+			login-processing-url="/login"
+			default-target-url="/welcome"
+			authentication-failure-url="/login?error"
+			username-parameter="username" password-parameter="password" />
 
-    <beans:bean id="userDetailsServiceImpl" class="com.visualpathit.account.service.UserDetailsServiceImpl"></beans:bean>
+		<!-- POST /logout (with the CSRF token) ends the session -->
+		<logout logout-url="/logout" logout-success-url="/login?logout"
+			invalidate-session="true" delete-cookies="JSESSIONID" />
 
-    <beans:bean id="encoder"
-          class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder">
-        <beans:constructor-arg name="strength" value="11"/>
-    </beans:bean>
+		<!-- CSRF protection is on: every POST form carries a hidden _csrf token -->
+		<csrf />
+
+		<access-denied-handler error-page="/WEB-INF/views/error/403.jsp" />
+	</http>
+
+	<authentication-manager alias="authenticationManager">
+		<authentication-provider user-service-ref="userDetailsServiceImpl">
+			<password-encoder ref="encoder" />
+		</authentication-provider>
+	</authentication-manager>
+
+	<beans:bean id="userDetailsServiceImpl"
+		class="com.visualpathit.account.service.UserDetailsServiceImpl" />
+
+	<beans:bean id="encoder"
+		class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder">
+		<beans:constructor-arg name="strength" value="11" />
+	</beans:bean>
 </beans:beans>

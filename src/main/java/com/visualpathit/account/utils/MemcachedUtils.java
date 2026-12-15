@@ -1,134 +1,158 @@
 package com.visualpathit.account.utils;
 
-import java.net.InetSocketAddress;
-import java.net.SocketAddress;
+import java.io.IOException;
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import com.visualpathit.account.beans.Components;
-import com.visualpathit.account.model.User;
 
+import jakarta.annotation.PreDestroy;
+import net.spy.memcached.AddrUtil;
+import net.spy.memcached.ConnectionFactoryBuilder;
+import net.spy.memcached.FailureMode;
 import net.spy.memcached.MemcachedClient;
-@Service
+
+/**
+ * Small Memcached helper shared by the whole app.
+ *
+ * <p>It keeps one client open. On the first call it connects to the active host
+ * (memcached.active.host); if that does not answer it uses the standby host. If neither
+ * answers, the app keeps working from MySQL and tries to reconnect every 30 seconds.</p>
+ */
+@Component
 public class MemcachedUtils {
-	
-	private static Components object;
+
+    private static final Logger LOG = LoggerFactory.getLogger(MemcachedUtils.class);
+    private static final long OP_TIMEOUT_MS = 1000;
+    private static final long RETRY_AFTER_MS = 30_000;
+
+    private final Components components;
+    private volatile MemcachedClient client;
+    private volatile String connectedTo;
+    private volatile long lastFailure;
+
     @Autowired
-    public void setComponents(Components object){
-    	MemcachedUtils.object = object;
+    public MemcachedUtils(final Components components) {
+        this.components = components;
     }
-    public static String memcachedSetData(User user,String key){    	
-    	String Result = "";
-    	int expireTime =  900;
-    	try{
-    			MemcachedClient mactiveClient = memcachedConnection();
-    			System.out.println("--------------------------------------------");
-    			System.out.println("Client is ::"+ mactiveClient.getStats());
-    			System.out.println("--------------------------------------------");
-	            Future future = mactiveClient.set(key,expireTime, user);	        	         
-	     	    System.out.println("set status:" + future.get());
-	     	    Result =" Data is From DB and Data Inserted In Cache !!";
-	     	    mactiveClient.shutdown();             
-	           
-    		
-    	} catch (Exception e) {    		
-    		System.out.println( e.getMessage() );
-		}
-    	return Result;
+
+    /** Value for the key, or null on a miss or when Memcached is down. */
+    public Object get(final String key) {
+        MemcachedClient c = client();
+        if (c == null) {
+            return null;
+        }
+        Future<Object> f = c.asyncGet(key);
+        try {
+            return f.get(OP_TIMEOUT_MS, TimeUnit.MILLISECONDS);
+        } catch (Exception e) {
+            f.cancel(true);
+            broken(e);
+            return null;
+        }
     }
-    public static User memcachedGetData(String key){
-    	String Result = "";
-    	User userData = null;
-    	try{
-    			MemcachedClient mclient = memcachedConnection();
-    			System.out.println("--------------------------------------------");
-    			System.out.println("Client Status :: "+mclient.getStats());
-    			System.out.println("--------------------------------------------");
-	            userData = (User) mclient.get(key);
-	     	    System.out.println("user value in cache - " + mclient.get(key));
-	     	    Result =" Data Retrieval From Cache !!";
-	     	    System.out.println(Result);
-	     	    mclient.shutdown();               
-	           
-    	} catch (Exception e) {    		
-    		System.out.println( e.getMessage() );
-		}
-    	return userData;
+
+    /** Stores the value; returns false when Memcached is down. */
+    public boolean set(final String key, final int ttlSeconds, final Object value) {
+        MemcachedClient c = client();
+        if (c == null) {
+            return false;
+        }
+        try {
+            return c.set(key, ttlSeconds, value).get(OP_TIMEOUT_MS, TimeUnit.MILLISECONDS);
+        } catch (Exception e) {
+            broken(e);
+            return false;
+        }
     }
-    public static MemcachedClient memcachedConnection(){ 
-    	MemcachedClient mcconn = null;
-    	boolean active = true;
-    	String key="pid";
-    	String port = "";
-    	String activeHost =object.getActiveHost();
-    	String activePort =object.getActivePort();    	
-    	try{   		
-    		if(!activeHost.isEmpty() && !activePort.isEmpty() && active){
-	    		mcconn = new MemcachedClient(new InetSocketAddress(activeHost,Integer.parseInt(activePort)));
-	    		for(SocketAddress innerKey:mcconn.getStats().keySet()){
-	    			System.out.println("Connection  SocketAddress ::" + innerKey);
-	    			//System.out.println("Connection port ::" + mcconn.getStats().get(innerKey).get(key));
-	    			port = mcconn.getStats().get(innerKey).get(key);	    			
-	    		} 
-	    		if(port == null){
-    				System.out.println("Port::"+ port);
-    				mcconn.shutdown();
-    				System.out.println("--------------------------------------------");
-		       		System.out.println("Connection Failure By Active Host ::" + activeHost);
-		       		System.out.println("--------------------------------------------");
-		       		mcconn = null;
-		       		active =false;
-		       		return mcconn = standByMemcachedConn();
-    			}
-    			if(!port.isEmpty()){
-	    			System.out.println("--------------------------------------------");
-		    		System.out.println("Connection to server sucessfull for active Host ::"+activeHost);
-		            System.out.println("--------------------------------------------");
-		            active =true;
-		            return mcconn;
-	    		}
-	    	}else if(!activeHost.isEmpty() && !activePort.isEmpty() && !active){
-	    		return mcconn = standByMemcachedConn();
-	    	}else {
-	    		 System.out.println("--------------------------------------------");
-	    		 System.out.println("Connection to Failure Due to Incorrect or Empty Host:: ");
-	    		 System.out.println("--------------------------------------------");
-	    	}
-	    	}
-    	catch (Exception e) {
-    		System.out.println( e.getMessage() );
-		}
-    	return mcconn;
-    }   
-    public static MemcachedClient standByMemcachedConn(){
-    	MemcachedClient mcconn = null;
-    	String port = "";
-    	String key="pid";
-    	String standByHost = object.getStandByHost();
-    	String standByPort = object.getStandByPort();
-    	try{
-    	if(!standByHost.isEmpty() && !standByPort.isEmpty() && mcconn == null && port.isEmpty()){
-    		mcconn = new MemcachedClient(new InetSocketAddress(standByHost,Integer.parseInt(standByPort)));
-    		for(SocketAddress innerKey:mcconn.getStats().keySet()){
-    			port = mcconn.getStats().get(innerKey).get(key);    		
-    		}
-    		if(!port.isEmpty()){
-	    		System.out.println("--------------------------------------------");
-	    		System.out.println("Connection to server sucessful by StandBy Host::" + standByHost);
-	            System.out.println("--------------------------------------------");
-	            return mcconn;
-    		}else {
-	    		 mcconn.shutdown();
-	       		 System.out.println("--------------------------------------------");
-	       		 System.out.println("Connection Failure By StandBy Host ::" +standByHost);
-	       		 System.out.println("--------------------------------------------");
-    		}
-    	}
-    	}catch (Exception e) {
-    		System.out.println( e.getMessage() );
-		}
-    	return mcconn;
-    }    
+
+    public void delete(final String key) {
+        MemcachedClient c = client();
+        if (c != null) {
+            try {
+                c.delete(key).get(OP_TIMEOUT_MS, TimeUnit.MILLISECONDS);
+            } catch (Exception e) {
+                broken(e);
+            }
+        }
+    }
+
+    /** host:port of the Memcached server in use, or null when none is reachable. */
+    public String connectedTo() {
+        client();
+        return connectedTo;
+    }
+
+    private MemcachedClient client() {
+        MemcachedClient c = client;
+        if (c != null) {
+            return c;
+        }
+        synchronized (this) {
+            if (client == null && System.currentTimeMillis() - lastFailure > RETRY_AFTER_MS) {
+                client = connect(components.getActiveHost(), components.getActivePort());
+                if (client == null) {
+                    client = connect(components.getStandByHost(), components.getStandByPort());
+                }
+                if (client == null) {
+                    lastFailure = System.currentTimeMillis();
+                    LOG.warn("Memcached is not reachable (active {}:{}, standby {}:{}); serving from MySQL",
+                            components.getActiveHost(), components.getActivePort(),
+                            components.getStandByHost(), components.getStandByPort());
+                }
+            }
+            return client;
+        }
+    }
+
+    private MemcachedClient connect(final String host, final String port) {
+        if (host == null || host.isBlank() || port == null || port.isBlank()) {
+            return null;
+        }
+        String address = host.trim() + ":" + port.trim();
+        MemcachedClient c = null;
+        try {
+            c = new MemcachedClient(new ConnectionFactoryBuilder()
+                    .setOpTimeout(OP_TIMEOUT_MS)
+                    .setDaemon(true)
+                    .setFailureMode(FailureMode.Cancel)
+                    .build(), AddrUtil.getAddresses(address));
+            if (c.getVersions().isEmpty()) {
+                c.shutdown();
+                return null;
+            }
+            connectedTo = address;
+            LOG.info("Connected to Memcached at {}", address);
+            return c;
+        } catch (IOException | RuntimeException e) {
+            if (c != null) {
+                c.shutdown();
+            }
+            LOG.debug("Memcached {} not reachable: {}", address, e.toString());
+            return null;
+        }
+    }
+
+    private synchronized void broken(final Exception e) {
+        LOG.warn("Memcached call to {} failed ({}); will reconnect", connectedTo, e.toString());
+        if (client != null) {
+            client.shutdown(1, TimeUnit.SECONDS);
+        }
+        client = null;
+        connectedTo = null;
+        lastFailure = System.currentTimeMillis();
+    }
+
+    @PreDestroy
+    public synchronized void shutdown() {
+        if (client != null) {
+            client.shutdown(1, TimeUnit.SECONDS);
+            client = null;
+        }
+    }
 }

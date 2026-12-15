@@ -1,0 +1,56 @@
+<nav class="navbar navbar-expand vp-nav sticky-top py-2">
+    <div class="container-xl gap-2">
+        <a class="navbar-brand me-2" href="${contextPath}/welcome">
+            <img src="${contextPath}/resources/img/logo.svg" alt=""><span class="vp-brand-text d-none d-sm-inline">vProfile</span>
+        </a>
+        <c:if test="${not empty me}">
+            <form class="vp-search position-relative flex-grow-1 d-none d-md-block" action="${contextPath}/people" method="get" role="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" type="search" name="q" placeholder="Search people, skills, cities" value="${fn:escapeXml(q)}" aria-label="Search people">
+            </form>
+            <div class="ms-auto d-flex align-items-center gap-1">
+                <a class="vp-iconlink ${activeNav == 'home' ? 'active' : ''}" href="${contextPath}/welcome" title="Home"><i class="bi bi-house-door${activeNav == 'home' ? '-fill' : ''}"></i></a>
+                <a class="vp-iconlink ${activeNav == 'people' ? 'active' : ''}" href="${contextPath}/people" title="People"><i class="bi bi-people${activeNav == 'people' ? '-fill' : ''}"></i></a>
+                <a class="vp-iconlink ${activeNav == 'notifications' ? 'active' : ''}" href="${contextPath}/notifications" title="Notifications">
+                    <i class="bi bi-bell${activeNav == 'notifications' ? '-fill' : ''}"></i>
+                    <c:if test="${unreadCount > 0}"><span class="vp-badge">${unreadCount > 99 ? '99+' : unreadCount}</span></c:if>
+                </a>
+                <div class="dropdown">
+                    <a class="vp-iconlink ${activeNav == 'stack' ? 'active' : ''}" href="#" data-bs-toggle="dropdown" aria-expanded="false" title="DevOps stack"><i class="bi bi-hdd-stack"></i></a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                        <li><h6 class="dropdown-header">Course demo pages</h6></li>
+                        <li><a class="dropdown-item" href="${contextPath}/users"><i class="bi bi-lightning-charge me-2"></i>All users (Memcached)</a></li>
+                        <li><a class="dropdown-item" href="${contextPath}/user/rabbit"><i class="bi bi-envelope-paper me-2"></i>RabbitMQ status</a></li>
+                        <li><a class="dropdown-item" href="${contextPath}/user/ai"><i class="bi bi-stars me-2"></i>AI assistant (Ollama)</a></li>
+                    </ul>
+                </div>
+                <div class="dropdown ms-1">
+                    <a href="#" class="d-flex align-items-center" data-bs-toggle="dropdown" aria-expanded="false" title="${fn:escapeXml(me.name)}">
+                        <vp:avatar user="${me}" size="38" link="false"/>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                        <li class="px-3 py-2">
+                            <div class="fw-bold"><c:out value="${me.name}"/></div>
+                            <div class="vp-muted vp-small">@<c:out value="${me.username}"/></div>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="${contextPath}/u/${me.id}"><i class="bi bi-person me-2"></i>My profile</a></li>
+                        <li><a class="dropdown-item" href="${contextPath}/settings/profile"><i class="bi bi-pencil-square me-2"></i>Edit profile</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form action="${contextPath}/logout" method="post" class="m-0">
+                                <vp:csrf/>
+                                <button class="dropdown-item text-danger" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Log out</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </c:if>
+        <c:if test="${empty me}">
+            <div class="ms-auto">
+                <a class="btn btn-sm btn-outline-primary" href="${contextPath}/login">Log in</a>
+            </div>
+        </c:if>
+    </div>
+</nav>
